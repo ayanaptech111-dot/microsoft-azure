@@ -1,13 +1,1159 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Angular01</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Academy - Student Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    background: #e9e1d2;
+    color: #35291e;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN AND SIGNUP */
+
+.auth-container {
+    width: 430px;
+    max-width: 95%;
+    margin: 60px auto;
+    padding: 45px 40px;
+    background: #f9f6ef;
+    border: 1px solid #c5b18c;
+    box-shadow: 0 15px 50px rgba(58,43,26,0.16);
+    position: relative;
+}
+
+.auth-container::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #dfd2b9;
+    pointer-events: none;
+}
+
+.brand {
+    text-align: center;
+    color: #8d7148;
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+h1 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8c806f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 10px 0 25px;
+    text-transform: uppercase;
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: #b49665;
+    margin: 0 auto 25px;
+}
+
+label {
+    display: block;
+    color: #554431;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 17px 0 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8cbb5;
+    background: #fdfbf6;
+    color: #35291e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #96774b;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 23px;
+    border: 1px solid #493725;
+    background: #493725;
+    color: #f9f6ef;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a0875d;
+}
+
+.switch {
+    text-align: center;
+    color: #887b69;
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+.switch span {
+    color: #87663b;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.message {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 15px;
+    color: #a33b32;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* PROFESSIONAL HEADER */
+
+.navbar {
+    background: #f9f6ef;
+    border: 1px solid #c5b18c;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: #87663b;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #554431;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #a0875d;
+}
+
+.logout {
+    width: auto;
+    margin: 0;
+    padding: 13px 25px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    background: #493725;
+    color: #f9f6ef;
+    padding: 45px 40px;
+    margin-top: 25px;
+}
+
+.welcome p {
+    color: #d7c6a8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.welcome h1 {
+    color: #f9f6ef;
+    text-align: left;
+    font-size: 48px;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    margin: 35px 0 20px;
+}
+
+/* ACADEMIC CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: #f9f6ef;
+    border: 1px solid #c5b18c;
+    padding: 25px 20px;
+    min-height: 125px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(58,43,26,0.10);
+}
+
+.card p {
+    color: #887b69;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+}
+
+.card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #493725;
+}
+
+/* PERSONAL AND COURSE DETAILS */
+
+.details-box {
+    background: #f9f6ef;
+    border: 1px solid #c5b18c;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.detail p {
+    color: #887b69;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.detail h3 {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #e5eadc;
+    color: #536b3d;
+    font-size: 10px;
+}
+
+/* ENROLLMENT */
+
+.enrollment-box {
+    max-width: 600px;
+    background: #f9f6ef;
+    border: 1px solid #c5b18c;
+    padding: 35px;
+    margin-top: 25px;
+}
+
+.enrollment-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.enrollment-box p {
+    color: #887b69;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #493725;
+    color: #f9f6ef;
+    margin-top: 50px;
+    padding: 45px 35px 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 30px;
+}
+
+.footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.footer h3 {
+    color: #d7c6a8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.footer p {
+    color: #d1c2a9;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.footer-links a {
+    display: block;
+    color: #d1c2a9;
+    font-size: 11px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #79664e;
+    padding-top: 20px;
+    text-align: center;
+    color: #c5b18c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 600px) {
+    .dashboard {
+        padding: 12px;
+    }
+
+    .auth-container {
+        padding: 35px 25px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 35px;
+    }
+
+    .navbar {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+}
+</style>
 </head>
+
 <body>
-  <app-root></app-root>
+
+<!-- LOGIN AND SIGNUP -->
+
+<div class="auth-container" id="authPage">
+
+    <div id="login">
+
+        <div class="brand">M A I S O N</div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="subtitle">Student Portal</p>
+
+        <div class="line"></div>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+            placeholder="Your email address" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+            placeholder="Your password" required>
+
+            <button type="submit">SIGN IN</button>
+
+        </form>
+
+        <div class="switch">
+            New to Maison?
+            <span onclick="showSignup()">Create Account</span>
+        </div>
+
+    </div>
+
+    <div id="signup" class="hidden">
+
+        <div class="brand">M A I S O N</div>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">Join Our Academy</p>
+
+        <div class="line"></div>
+
+        <form id="signupForm">
+
+            <label>Full Name</label>
+            <input type="text" id="signupName"
+            placeholder="Your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="signupEmail"
+            placeholder="Your email address" required>
+
+            <label>Password</label>
+            <input type="password" id="signupPassword"
+            placeholder="Create password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+            placeholder="Confirm password" required>
+
+            <button type="submit">CREATE ACCOUNT</button>
+
+        </form>
+
+        <div class="switch">
+            Already a member?
+            <span onclick="showLogin()">Sign In</span>
+        </div>
+
+    </div>
+
+    <div class="message" id="authMessage"></div>
+
+    <div class="footer-bottom" style="margin-top:30px">
+        TIMELESS STYLE · QUALITY EDUCATION
+    </div>
+
+</div>
+
+
+<!-- STUDENT DASHBOARD -->
+
+<div class="dashboard hidden" id="dashboard">
+
+    <!-- HEADER -->
+
+    <header class="navbar">
+
+        <div class="logo">M A I S O N ACADEMY</div>
+
+        <nav class="nav-links">
+
+            <a href="#dashboard">HOME</a>
+
+            <a href="#academic">ACADEMIC</a>
+
+            <a href="#personal">PERSONAL</a>
+
+            <a href="#courseInfo">COURSE</a>
+
+        </nav>
+
+        <button class="logout" onclick="logout()">
+            LOG OUT
+        </button>
+
+    </header>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <p>WELCOME TO YOUR STUDENT PORTAL</p>
+
+        <h1 id="studentName">Welcome Student</h1>
+
+        <p>YOUR EDUCATION JOURNEY STARTS HERE</p>
+
+    </div>
+
+
+    <!-- ENROLLMENT FORM -->
+
+    <div id="enrollSection" class="enrollment-box hidden">
+
+        <h2>Course Enrollment</h2>
+
+        <p>
+            Select your preferred course and class timing
+            to complete your enrollment.
+        </p>
+
+        <form id="enrollForm">
+
+            <label>Select Course</label>
+
+            <select id="course" required>
+
+                <option value="">Choose Your Course</option>
+
+                <option value="Web Development">Web Development</option>
+
+                <option value="Graphic Designing">Graphic Designing</option>
+
+                <option value="Python Programming">Python Programming</option>
+
+                <option value="Digital Marketing">Digital Marketing</option>
+
+                <option value="UI/UX Designing">UI/UX Designing</option>
+
+            </select>
+
+            <label>Class Timing</label>
+
+            <select id="timing" required>
+
+                <option value="">Select Timing</option>
+
+                <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+
+                <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+
+                <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+
+                <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+
+            </select>
+
+            <label>Class Days</label>
+
+            <select id="days" required>
+
+                <option value="">Select Days</option>
+
+                <option value="Monday - Wednesday - Friday">
+                    Monday - Wednesday - Friday
+                </option>
+
+                <option value="Tuesday - Thursday - Saturday">
+                    Tuesday - Thursday - Saturday
+                </option>
+
+            </select>
+
+            <button type="submit">ENROLL NOW</button>
+
+        </form>
+
+        <div class="message" id="enrollMessage"></div>
+
+    </div>
+
+
+    <!-- STUDENT DETAILS -->
+
+    <div id="studentSection" class="hidden">
+
+        <h2 class="section-title" id="academic">
+            Academic Overview
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Enrolled Course</p>
+                <h2 id="courseCard">---</h2>
+            </div>
+
+            <div class="card">
+                <p>Class Timing</p>
+                <h2 id="timingCard">---</h2>
+            </div>
+
+            <div class="card">
+                <p>Attendance</p>
+                <h2 id="attendanceCard">0%</h2>
+            </div>
+
+            <div class="card">
+                <p>Fee Status</p>
+                <h2 id="feeCard">Pending</h2>
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title" id="personal">
+            Personal Information
+        </h2>
+
+        <div class="details-box">
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <p>Student Name</p>
+                    <h3 id="detailName">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Email Address</p>
+                    <h3 id="detailEmail">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Student ID</p>
+                    <h3 id="studentID">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Enrollment Date</p>
+                    <h3 id="enrollDate">---</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title" id="courseInfo">
+            Course Information
+        </h2>
+
+        <div class="details-box">
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <p>Course Name</p>
+                    <h3 id="detailCourse">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Class Timing</p>
+                    <h3 id="detailTiming">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Class Days</p>
+                    <h3 id="detailDays">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Instructor</p>
+                    <h3 id="instructor">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Course Fee</p>
+                    <h3 id="courseFee">---</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Enrollment Status</p>
+                    <span class="status">Enrolled</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button style="max-width:250px" onclick="changeCourse()">
+            CHANGE COURSE
+        </button>
+
+    </div>
+
+
+    <!-- PROFESSIONAL FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+
+                <h2>MAISON ACADEMY</h2>
+
+                <p>
+                    Education is the foundation of success.
+                    At Maison Academy, we believe in quality
+                    learning, professional skills and a
+                    brighter future for every student.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>QUICK LINKS</h3>
+
+                <a href="#dashboard">Home</a>
+
+                <a href="#academic">Academic Overview</a>
+
+                <a href="#personal">Personal Information</a>
+
+                <a href="#courseInfo">Course Information</a>
+
+            </div>
+
+            <div>
+
+                <h3>CONTACT US</h3>
+
+                <p>Email: info@maisonacademy.com</p>
+
+                <p>Student Support</p>
+
+                <p>Monday - Saturday</p>
+
+                <p>Quality Education For Everyone</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 MAISON ACADEMY.
+            ALL RIGHTS RESERVED.
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+// GET SAVED STUDENTS
+
+let users = JSON.parse(localStorage.getItem("maisonUsers")) || [];
+
+let currentUser = null;
+
+
+// SHOW LOGIN
+
+function showLogin() {
+
+    document.getElementById("login").classList.remove("hidden");
+
+    document.getElementById("signup").classList.add("hidden");
+
+    document.getElementById("authMessage").innerHTML = "";
+
+}
+
+
+// SHOW SIGNUP
+
+function showSignup() {
+
+    document.getElementById("signup").classList.remove("hidden");
+
+    document.getElementById("login").classList.add("hidden");
+
+    document.getElementById("authMessage").innerHTML = "";
+
+}
+
+
+// CREATE ACCOUNT
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("signupName").value;
+
+    let email = document.getElementById("signupEmail").value.toLowerCase();
+
+    let password = document.getElementById("signupPassword").value;
+
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+
+        document.getElementById("authMessage").innerHTML =
+        "Passwords do not match!";
+
+        return;
+
+    }
+
+    users = JSON.parse(localStorage.getItem("maisonUsers")) || [];
+
+    let exists = users.find(user => user.email === email);
+
+    if (exists) {
+
+        document.getElementById("authMessage").innerHTML =
+        "This email is already registered!";
+
+        return;
+
+    }
+
+    let student = {
+
+        id: "MA-" + Date.now().toString().slice(-6),
+
+        name: name,
+
+        email: email,
+
+        password: password,
+
+        course: "",
+
+        timing: "",
+
+        days: "",
+
+        enrolledDate: "",
+
+        attendance: 0,
+
+        fee: "Pending"
+
+    };
+
+    users.push(student);
+
+    localStorage.setItem("maisonUsers", JSON.stringify(users));
+
+    currentUser = student;
+
+    showDashboard();
+
+});
+
+
+// LOGIN ACCOUNT
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.toLowerCase();
+
+    let password = document.getElementById("loginPassword").value;
+
+    users = JSON.parse(localStorage.getItem("maisonUsers")) || [];
+
+    let student = users.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (student) {
+
+        currentUser = student;
+
+        showDashboard();
+
+    } else {
+
+        document.getElementById("authMessage").innerHTML =
+        "Invalid email or password!";
+
+    }
+
+});
+
+
+// OPEN DASHBOARD
+
+function showDashboard() {
+
+    document.getElementById("authPage").classList.add("hidden");
+
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("studentName").innerHTML =
+    "Welcome, " + currentUser.name;
+
+    if (currentUser.course === "") {
+
+        document.getElementById("enrollSection").classList.remove("hidden");
+
+        document.getElementById("studentSection").classList.add("hidden");
+
+    } else {
+
+        document.getElementById("enrollSection").classList.add("hidden");
+
+        document.getElementById("studentSection").classList.remove("hidden");
+
+        displayDetails();
+
+    }
+
+}
+
+
+// COURSE ENROLLMENT
+
+document.getElementById("enrollForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let course = document.getElementById("course").value;
+
+    let timing = document.getElementById("timing").value;
+
+    let days = document.getElementById("days").value;
+
+    currentUser.course = course;
+
+    currentUser.timing = timing;
+
+    currentUser.days = days;
+
+    currentUser.enrolledDate = new Date().toLocaleDateString();
+
+    currentUser.attendance = 0;
+
+    currentUser.fee = "Pending";
+
+    saveUser();
+
+    showDashboard();
+
+});
+
+
+// DISPLAY STUDENT DETAILS
+
+function displayDetails() {
+
+    document.getElementById("studentName").innerHTML =
+    "Welcome, " + currentUser.name;
+
+    document.getElementById("courseCard").innerHTML =
+    currentUser.course;
+
+    document.getElementById("timingCard").innerHTML =
+    currentUser.timing;
+
+    document.getElementById("attendanceCard").innerHTML =
+    currentUser.attendance + "%";
+
+    document.getElementById("feeCard").innerHTML =
+    currentUser.fee;
+
+    document.getElementById("detailName").innerHTML =
+    currentUser.name;
+
+    document.getElementById("detailEmail").innerHTML =
+    currentUser.email;
+
+    document.getElementById("studentID").innerHTML =
+    currentUser.id;
+
+    document.getElementById("enrollDate").innerHTML =
+    currentUser.enrolledDate;
+
+    document.getElementById("detailCourse").innerHTML =
+    currentUser.course;
+
+    document.getElementById("detailTiming").innerHTML =
+    currentUser.timing;
+
+    document.getElementById("detailDays").innerHTML =
+    currentUser.days;
+
+    document.getElementById("courseFee").innerHTML =
+    getFee(currentUser.course);
+
+    document.getElementById("instructor").innerHTML =
+    getInstructor(currentUser.course);
+
+}
+
+
+// COURSE FEES
+
+function getFee(course) {
+
+    if (course === "Web Development") return "Rs. 15,000";
+
+    if (course === "Graphic Designing") return "Rs. 12,000";
+
+    if (course === "Python Programming") return "Rs. 18,000";
+
+    if (course === "Digital Marketing") return "Rs. 14,000";
+
+    if (course === "UI/UX Designing") return "Rs. 16,000";
+
+    return "Not Available";
+
+}
+
+
+// INSTRUCTOR DETAILS
+
+function getInstructor(course) {
+
+    if (course === "Web Development") return "Ahmed Khan";
+
+    if (course === "Graphic Designing") return "Sara Ali";
+
+    if (course === "Python Programming") return "Usman Ahmed";
+
+    if (course === "Digital Marketing") return "Hassan Raza";
+
+    if (course === "UI/UX Designing") return "Ayesha Malik";
+
+    return "Not Assigned";
+
+}
+
+
+// CHANGE COURSE
+
+function changeCourse() {
+
+    document.getElementById("studentSection").classList.add("hidden");
+
+    document.getElementById("enrollSection").classList.remove("hidden");
+
+    document.getElementById("course").value = currentUser.course;
+
+    document.getElementById("timing").value = currentUser.timing;
+
+    document.getElementById("days").value = currentUser.days;
+
+}
+
+
+// SAVE UPDATED STUDENT
+
+function saveUser() {
+
+    let index = users.findIndex(user => user.email === currentUser.email);
+
+    users[index] = currentUser;
+
+    localStorage.setItem("maisonUsers", JSON.stringify(users));
+
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    currentUser = null;
+
+    document.getElementById("dashboard").classList.add("hidden");
+
+    document.getElementById("authPage").classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+
+    document.getElementById("signupForm").reset();
+
+    document.getElementById("enrollForm").reset();
+
+    document.getElementById("authMessage").innerHTML = "";
+
+    showLogin();
+
+}
+
+</script>
+
 </body>
 </html>
